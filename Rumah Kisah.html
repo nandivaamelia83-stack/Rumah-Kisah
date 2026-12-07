@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rumah Kisah</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf4e6;--card:#fffaf0;--ink:#3b362c;--mut:#7a7262;--sage:#8fa98a;--sage-d:#5a7656;--terra:#c0714f;--blue:#7c9cb5;--yel:#f4d77a;--line:#e8dcc2;--on:#fff;--sh:0 10px 30px rgba(90,70,40,.12);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#26231d;--card:#322e26;--ink:#f3ead8;--mut:#b9ad94;--sage:#9db898;--sage-d:#b5cfb0;--terra:#e0896a;--blue:#93b3cc;--yel:#f4d77a;--line:#4a4436;--sh:0 10px 30px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--bg:#26231d;--card:#322e26;--ink:#f3ead8;--mut:#b9ad94;--sage:#9db898;--sage-d:#b5cfb0;--terra:#e0896a;--blue:#93b3cc;--yel:#f4d77a;--line:#4a4436;--sh:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 Nunito,system-ui,sans-serif}
+h1,h2,h3,h4{font-family:Fraunces,Georgia,serif;margin:0;line-height:1.15;font-weight:700}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:26px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font:700 22px Fraunces,serif;color:var(--ink)}
+.nl{display:flex;gap:6px;margin-left:auto}.nl button{padding:8px 14px;border-radius:99px;font-weight:600;color:var(--mut)}
+.nl button.on,.nl button:hover{background:var(--card);color:var(--ink)}
+.btn{display:inline-block;padding:13px 24px;border-radius:99px;font-weight:800;background:var(--terra);color:#fff;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn.alt{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.btn.sage{background:var(--sage-d);color:#fff}
+[data-theme="dark"] .btn.sage,[data-theme="dark"] .btn{color:#1d1a14}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:56px 0 40px}
+.hero h1{font-size:clamp(40px,5.4vw,70px);letter-spacing:-.02em}
+.hero p{font-size:19px;color:var(--mut);max-width:520px;margin:20px 0 28px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+section{padding:46px 0}.sh{display:flex;align-items:end;justify-content:space-between;margin-bottom:22px;gap:16px}
+.sh h2{font-size:clamp(26px,3vw,36px)}.sh p{margin:4px 0 0;color:var(--mut)}
+.grid{display:grid;gap:22px;grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border-radius:20px;padding:12px;box-shadow:var(--sh);text-align:left;display:block;width:100%;transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.cv{position:relative;aspect-ratio:2/3;border-radius:12px;overflow:hidden;box-shadow:0 6px 16px rgba(60,40,20,.2)}
+.cv svg,.cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ct{position:absolute;left:10px;right:10px;top:12%;text-align:center;font:700 clamp(14px,1.5vw,19px)/1.15 Fraunces,serif;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.cb{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:700 10px Nunito;color:#fff;opacity:.9}
+.card h4{font-size:17px;margin:12px 4px 2px}.meta{color:var(--mut);font-size:13.5px;margin:0 4px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 4px}.tg{font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--sage) 28%,transparent);color:var(--sage-d)}
+.tg.b{background:color-mix(in srgb,var(--blue) 28%,transparent);color:var(--blue)}.tg.y{background:color-mix(in srgb,var(--yel) 40%,transparent);color:var(--ink)}
+.price{font-weight:800;margin:4px;display:flex;justify-content:space-between;align-items:center}
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.cat{padding:20px 12px;border-radius:18px;text-align:center;font-weight:800;color:#2f2a20;transition:transform .2s}.cat:hover{transform:translateY(-3px)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px;background:var(--card);border-radius:28px;padding:34px;box-shadow:var(--sh)}
+.bub{border-radius:18px;padding:20px;font-size:17px;font-family:Fraunces,serif}
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.feat div{padding:22px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.feat b{font:700 18px Fraunces,serif;display:block;margin:10px 0 4px}.feat span{color:var(--mut);font-size:14.5px}
+.ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px}
+footer{padding:40px 0 60px;text-align:center;color:var(--mut);border-top:1px solid var(--line)}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}.chips button{padding:9px 18px;border-radius:99px;border:2px solid var(--line);font-weight:700;background:var(--card)}.chips button.on{background:var(--sage-d);border-color:var(--sage-d);color:#fff}
+.det{display:grid;grid-template-columns:340px 1fr;gap:50px;padding:46px 0}
+.det .cv{box-shadow:0 20px 40px rgba(60,40,20,.3);transform:rotate(-2deg)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}.facts div{background:var(--card);border-radius:14px;padding:12px 16px}.facts small{color:var(--mut);display:block}
+.back{color:var(--mut);font-weight:700;padding:20px 0 0;display:block}
+/* reader */
+.rd{min-height:100vh;background:linear-gradient(160deg,color-mix(in srgb,var(--blue) 30%,var(--bg)),var(--bg));padding:20px 0 40px}
+.bar{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}.bar h3{font-size:20px;flex:1}
+.ib{padding:9px 16px;border-radius:99px;background:var(--card);font-weight:800;border:2px solid var(--line)}.ib.on{background:var(--yel);color:#3b362c;border-color:var(--yel)}
+.bk{display:grid;grid-template-columns:1.2fr 1fr;background:var(--card);border-radius:26px;overflow:hidden;box-shadow:0 24px 60px rgba(60,40,20,.25);min-height:480px;position:relative}
+.bk:after{content:"";position:absolute;left:54.5%;top:0;bottom:0;width:30px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(0,0,0,.09),transparent);pointer-events:none}
+.bk svg{width:100%;height:100%;display:block}
+.tx{padding:44px 44px;display:flex;flex-direction:column;justify-content:center;font:500 clamp(20px,2.2vw,27px)/1.6 Fraunces,serif}
+.tx small{font:700 13px Nunito;color:var(--mut);margin-top:22px}
+.nar{display:flex;align-items:center;gap:10px;margin-top:18px}.nar i{display:block;height:6px;border-radius:9px;background:var(--line);flex:1;overflow:hidden}.nar i b{display:block;height:100%;width:0;background:var(--terra)}
+.eq{display:flex;gap:3px;align-items:end;height:16px}.eq s{width:4px;background:var(--terra);height:5px;border-radius:2px}.pl .eq s{animation:eq .6s infinite alternate}.pl .eq s:nth-child(2){animation-delay:.2s}.pl .eq s:nth-child(3){animation-delay:.4s}
+@keyframes eq{to{height:16px}}
+.foot{display:flex;align-items:center;gap:16px;margin-top:20px}.pg{flex:1}.pg i{display:block;height:8px;border-radius:9px;background:var(--line);overflow:hidden}.pg b{display:block;height:100%;background:var(--sage-d);transition:width .3s}
+.lib{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.lc{display:grid;grid-template-columns:96px 1fr;gap:14px;background:var(--card);border-radius:20px;padding:12px;box-shadow:var(--sh);align-items:center}
+.pb{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:8px 0 4px}.pb b{display:block;height:100%;background:var(--terra)}
+.cont{display:grid;grid-template-columns:150px 1fr;gap:26px;background:linear-gradient(120deg,var(--sage-d),#6f8f7a);color:#fff;border-radius:26px;padding:26px;align-items:center;margin-bottom:10px}
+.cont h2{color:#fff}.cont .pb{background:rgba(255,255,255,.3)}.cont .pb b{background:var(--yel)}
+.ov{position:fixed;inset:0;background:rgba(40,30,15,.55);display:grid;place-items:center;z-index:50;padding:20px}
+.md{background:var(--bg);border-radius:26px;max-width:460px;width:100%;padding:30px;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.md h3{font-size:26px;margin-bottom:16px}.os{display:grid;grid-template-columns:80px 1fr;gap:16px;align-items:center;background:var(--card);border-radius:16px;padding:12px}
+.ln{display:flex;justify-content:space-between;padding:10px 4px;border-bottom:1px dashed var(--line)}.ln.t{font-weight:800;font-size:18px;border:0}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--sage-d);color:#fff;padding:14px 24px;border-radius:99px;font-weight:800;box-shadow:var(--sh);z-index:60;animation:up .3s}
+@keyframes up{from{opacity:0;transform:translate(-50%,16px)}}
+@media(max-width:900px){.hero,.two,.det,.bk{grid-template-columns:1fr}.grid,.feat{grid-template-columns:repeat(2,1fr)}.cats{grid-template-columns:repeat(3,1fr)}.lib{grid-template-columns:1fr}.nl{display:none}nav .btn{margin-left:auto}.bk:after{display:none}.cont{grid-template-columns:100px 1fr}.det .cv{max-width:260px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="app"></div><div id="ov"></div><div id="tt"></div>
+<script>
+/* ===== DATA — ganti cover dengan mengisi "img" (mis. "cover1.png"); kosongkan untuk placeholder ===== */
+const B=[
+{id:1,t:"Bintang Kecil yang Takut Bersinar",a:"Nadia Prameswari",cat:"Fantasy & Adventure",lang:"ID + EN",age:"4–7 th",price:35000,pg:24,col:["#1f2a6b","#6b4fb0","#f6d36b"],img:"",d:"Kiko, bintang mungil, takut cahayanya terlalu kecil. Hingga suatu malam, seorang anak membutuhkan cahayanya untuk pulang.",m:["Keberanian untuk mencoba","Setiap orang punya cahaya sendiri","Mengenal rasa takut"]},
+{id:2,t:"Rubah Kecil dan Hutan yang Lupa Tertawa",a:"Raka Wicaksana",cat:"Animal Tales",lang:"ID + EN",age:"5–8 th",price:30000,pg:28,col:["#9bc08e","#4f8a55","#f2a23c"],img:"",d:"Seekor rubah kecil berkeliling hutan ajaib untuk mengembalikan tawa para penghuninya.",m:["Persahabatan","Empati","Kreativitas menyelesaikan masalah"]},
+{id:3,t:"Payung Kuning untuk Hari yang Mendung",a:"Sekar Ayudia",cat:"Moral Stories",lang:"Indonesia",age:"4–8 th",price:28000,pg:20,col:["#6d93ab","#4a8484","#ffd23f"],img:"",d:"Di hari hujan, Mira berbagi payung kuningnya dengan seekor kucing kecil dan menemukan arti kebaikan.",m:["Berbagi","Kepedulian pada makhluk lain"]},
+{id:4,t:"Momo dan Kota Rahasia di Bawah Laut",a:"Dimas Aryanto",cat:"Fantasy & Adventure",lang:"ID + EN",age:"5–8 th",price:35000,pg:32,col:["#3fd0e0","#1a79b8","#ff9ab0"],img:"",d:"Momo si kura-kura menemukan kota bercahaya di dasar laut dan teman-teman baru di dalamnya.",m:["Rasa ingin tahu","Menjaga laut"]},
+{id:5,t:"Awan Kecil yang Suka Menyimpan Sedih",a:"Laras Kinanti",cat:"Bedtime Stories",lang:"ID + EN",age:"4–7 th",price:0,pg:18,col:["#bcdcff","#e0ccff","#ffc0e0"],img:"",d:"Awan kecil belajar bahwa menangis itu boleh, dan bercerita membuat hati lebih ringan.",m:["Mengenali emosi","Berani bercerita"]},
+{id:6,t:"Toko Roti Ajaib Milik Beruang Bubu",a:"Bima Setiawan",cat:"Animal Tales",lang:"Indonesia",age:"4–8 th",price:30000,pg:26,col:["#ffcfb8","#e9a6a0","#d9964a"],img:"",d:"Roti buatan Bubu bisa mengubah suasana hati siapa pun yang memakannya.",m:["Berbagi kebahagiaan","Ketekunan"]},
+{id:7,t:"Si Kancil dan Buaya Lapar",a:"Ibu Retno Handayani",cat:"Dongeng Nusantara",lang:"Indonesia",age:"6–9 th",price:25000,pg:22,col:["#d7c28a","#6f9a6a","#c0714f"],img:"",d:"Kancil yang cerdik menyeberangi sungai penuh buaya dengan akal dan kejujuran.",m:["Berpikir cerdik","Tidak menipu teman"]},
+{id:8,t:"Little Owl’s First Night",a:"Anna Pratiwi",cat:"English Learning",lang:"English",age:"4–6 th",price:22000,pg:16,col:["#2d3f6b","#7c9cb5","#f4d77a"],img:"",d:"A gentle bilingual-friendly story to learn night words: moon, star, sleep and dream.",m:["Kosakata bahasa Inggris","Tidak takut gelap"]}];
+const CATS=[["Dongeng Nusantara","#e9c9a0"],["Bedtime Stories","#bcd0e0"],["Animal Tales","#cfe0bf"],["Fantasy & Adventure","#d9cdea"],["English Learning","#f4e29a"],["Moral Stories","#f0c4b4"]];
+const ST=[
+["Di langit yang tinggi, tinggal sebuah bintang kecil bernama Kiko. Setiap malam ia bersembunyi di balik awan.","High up in the sky lived a little star named Kiko. Every night he hid behind the clouds."],
+["“Kiko, kenapa kamu tidak bersinar seperti yang lain?” tanya Bulan. Kiko menunduk. “Aku takut cahayaku terlalu kecil.”","“Kiko, why don’t you shine like the others?” asked the Moon. Kiko looked down. “I’m afraid my light is too small.”"],
+["Di bawah sana, seorang anak mencari jalan pulang. Lampu jalan padam, dan malam terasa sangat gelap.","Far below, a little child was looking for the way home. The streetlights were out, and the night felt very dark."],
+["Kiko menarik napas dalam-dalam. Pelan-pelan, cahaya kecilnya muncul, hangat seperti lilin.","Kiko took a deep breath. Slowly, his little light appeared, warm like a candle."],
+["Anak itu menemukan rumahnya. “Terima kasih, bintang kecil!” Kiko tersenyum. Cahaya sekecil apa pun ternyata berarti.","The child found home. “Thank you, little star!” Kiko smiled. Even the smallest light matters."]];
+const rp=n=>n?"Rp "+n.toLocaleString("id-ID"):"Gratis";
+const S={page:"home",cat:"Semua",book:1,own:[2,3,6],fav:[1,4],prog:{2:60,3:100,6:25},bm:{},rd:{id:1,p:0,lang:"id",play:false,t:0},modal:null};
+let timer=null;
+const bk=id=>B.find(b=>b.id===id);
+/* ===== VISUAL ===== */
+function logo(s=34){return `<svg width="${s}" height="${s}" viewBox="0 0 40 40"><path d="M4 19 20 5l16 14v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="var(--terra)"/><path d="M20 16c-3-2-7-2-10-1v13c3-1 7-1 10 1 3-2 7-2 10-1V15c-3-1-7-1-10 1z" fill="#fffaf0"/><path d="M20 16v13" stroke="var(--terra)" stroke-width="1.6"/><circle cx="31" cy="9" r="2.6" fill="var(--yel)"/></svg>`}
+function cover(b){
+ if(b.img)return `<div class="cv"><img src="${b.img}" alt="Cover ${b.t}"></div>`;
+ const[a,c,d]=b.col,i=b.id;
+ let st="";for(let k=0;k<9;k++)st+=`<circle cx="${(k*53+20)%190+5}" cy="${(k*71)%130+150}" r="${1+k%2}" fill="#fff" opacity=".7"/>`;
+ return `<div class="cv"><svg viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${c}"/></linearGradient></defs><rect width="200" height="300" fill="url(#g${i})"/>${st}<circle cx="${i%2?145:55}" cy="165" r="26" fill="${d}"/><path d="M0 250Q60 205 120 240T200 225V300H0z" fill="${c}" opacity=".9"/><path d="M0 275Q80 240 200 270V300H0z" fill="#000" opacity=".18"/><g transform="translate(${i%2?40:130} 232)"><path d="M0 14 14 2l14 12v14H0z" fill="${d}"/><rect x="11" y="16" width="6" height="12" fill="#fffaf0" opacity=".85"/></g></svg><span class="ct">${b.t}</span><span class="cb">Rumah Kisah</span></div>`}
+function scene(i){
+ const sky=[["#1f2a6b","#6b4fb0"],["#232d73","#7a5cc0"],["#12183f","#2b2f6e"],["#2a2670","#a0709a"],["#2f3a80","#f0b890"]][i];
+ const pos=[[300,330,.8],[330,300,.9],[250,200,1],[300,260,1.2],[300,230,1.6]][i],[x,y,s]=pos;
+ let o=`<svg viewBox="0 0 600 480" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="rs${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient><radialGradient id="rg${i}"><stop offset="0" stop-color="#ffe58a" stop-opacity=".9"/><stop offset="1" stop-color="#ffe58a" stop-opacity="0"/></radialGradient></defs><rect width="600" height="480" fill="url(#rs${i})"/>`;
+ for(let k=0;k<26;k++)o+=`<circle cx="${(k*97+30)%590}" cy="${(k*61+20)%260}" r="${1+k%3*.7}" fill="#fff" opacity="${.4+k%3*.2}"/>`;
+ if(i===1||i===0)o+=`<path d="M470 70a50 50 0 1 0 40 80a40 40 0 1 1-40-80z" fill="#ffe9a8"/>`;
+ if(i>=3)o+=`<circle cx="${x}" cy="${y}" r="${60*s+(i===4?90:30)}" fill="url(#rg${i})"/>`;
+ const sp=[...Array(10)].map((_,k)=>{const r=k%2?18:44;const a=-Math.PI/2+k*Math.PI/5;return(x+r*s*Math.cos(a)).toFixed(1)+","+(y+r*s*Math.sin(a)).toFixed(1)}).join(" ");
+ o+=`<polygon points="${sp}" fill="#ffd447" stroke="#ffd447" stroke-width="${14*s}" stroke-linejoin="round"/><circle cx="${x-9*s}" cy="${y+2*s}" r="${4.5*s}" fill="#4a2a0a"/><circle cx="${x+9*s}" cy="${y+2*s}" r="${4.5*s}" fill="#4a2a0a"/><circle cx="${x-7.5*s}" cy="${y*1+0-0}" r="${1.4*s}" fill="#fff" transform="translate(0 ${.5*s})"/><circle cx="${x-18*s}" cy="${y+10*s}" r="${5*s}" fill="#ff8fa8" opacity=".6"/><circle cx="${x+18*s}" cy="${y+10*s}" r="${5*s}" fill="#ff8fa8" opacity=".6"/><path d="M${x-5*s} ${y+11*s}q${5*s} ${i>=3?6*s:-4*s} ${10*s} 0" stroke="#8a4a10" stroke-width="${2*s}" fill="none" stroke-linecap="round"/>`;
+ const cl=(cx,cy,sc)=>`<g fill="#e7ddff" transform="translate(${cx} ${cy}) scale(${sc})"><ellipse rx="70" ry="22"/><circle cx="-26" cy="-14" r="24"/><circle cx="12" cy="-22" r="30"/><circle cx="42" cy="-6" r="20"/></g>`;
+ if(i<2)o+=cl(x-40,y+30,1.4)+cl(x+90,y+50,1);
+ o+=`<path d="M0 400Q150 350 300 390T600 370V480H0z" fill="#3a3a7a"/><path d="M0 440Q200 400 600 430V480H0z" fill="#262660"/>`;
+ if(i>=2){const c=i>=3?"#ffd36b":"#5a5a90";o+=`<g transform="translate(110 360)"><path d="M0 30 30 4l30 26v36H0z" fill="#c0714f"/><rect x="22" y="34" width="16" height="32" fill="#f4d77a"/><rect x="26" y="40" width="8" height="10" fill="${c}"/></g><g transform="translate(470 395)"><circle cx="0" cy="-30" r="10" fill="#f6cba8"/><path d="M-12 40 0-20 12 40z" fill="#7c9cb5"/></g>`}
+ return o+"</svg>"}
+/* ===== VIEWS ===== */
+function card(b){return `<button class="card" data-a="open" data-id="${b.id}" aria-label="Lihat ${b.t}">${cover(b)}<h4>${b.t}</h4><p class="meta">${b.a}</p><div class="tags"><span class="tg">${b.lang}</span><span class="tg b">${b.age}</span></div><div class="price"><span>${rp(b.price)}</span><span class="tg y">Lihat Cerita</span></div></button>`}
+function nav(){const L=[["home","Beranda"],["explore","Jelajahi Cerita"],["library","Perpustakaanku"],["about","Tentang Kami"]];
+ return `<nav><div class="wrap"><button class="logo" data-a="go" data-id="home">${logo()}Rumah Kisah</button><div class="nl">${L.map(l=>`<button class="${S.page===l[0]?"on":""}" data-a="go" data-id="${l[0]}">${l[1]}</button>`).join("")}</div><button class="btn sage" data-a="read" data-id="1">Mulai Membaca</button></div></nav>`}
+function home(){
+ return `<div class="wrap"><div class="hero"><div><h1>Setiap Cerita Punya Rumah.</h1><p>Temukan cerita kecil yang membuka dunia besar. Rumah Kisah menghadirkan dongeng digital untuk menemani anak belajar, berimajinasi, dan tumbuh melalui membaca.</p><div class="row"><button class="btn" data-a="go" data-id="explore">Jelajahi Cerita</button><button class="btn alt" data-a="go" data-id="about">Temukan Rumah Kisah</button></div></div>
+ <svg viewBox="0 0 520 460" role="img" aria-label="Rumah kecil dengan buku terbuka dan bintang"><circle cx="260" cy="230" r="215" fill="var(--sage)" opacity=".35"/><circle cx="420" cy="80" r="34" fill="var(--yel)"/><g fill="#fff" opacity=".9"><circle cx="80" cy="90" r="4"/><circle cx="130" cy="50" r="3"/><circle cx="470" cy="190" r="3"/><circle cx="60" cy="230" r="3"/></g><path d="M70 360h380" stroke="var(--sage-d)" stroke-width="10" stroke-linecap="round"/><path d="M120 360V210L260 100l140 110v150z" fill="var(--terra)"/><path d="M100 220 260 85l160 135" stroke="#8d4f36" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="195" y="230" width="130" height="90" rx="46" fill="#ffe9a8"/><path d="M260 240c-18-12-40-12-55-6v66c15-6 37-6 55 6 18-12 40-12 55-6v-66c-15-6-37-6-55 6z" fill="#fffaf0"/><path d="M260 240v66" stroke="var(--terra)" stroke-width="3"/><rect x="236" y="320" width="48" height="40" rx="6" fill="#8d4f36"/><path d="M110 360q-6-60 20-80M410 360q8-50-14-70" stroke="var(--sage-d)" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="125" cy="278" r="16" fill="var(--sage-d)"/><circle cx="398" cy="290" r="14" fill="var(--sage-d)"/><polygon points="400,150 406,168 424,168 410,178 415,196 400,185 385,196 390,178 376,168 394,168" fill="var(--yel)"/><path d="M60 410c60-14 120 4 200 0s140-10 200 0" stroke="var(--blue)" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7"/></svg></div>
+ <section><div class="sh"><div><h2>Cerita Pilihan</h2><p>Dipilih oleh tim redaksi Rumah Kisah minggu ini.</p></div><button class="btn alt" data-a="go" data-id="explore">Lihat semua</button></div><div class="grid">${B.slice(0,4).map(card).join("")}</div></section>
+ <section><div class="sh"><h2>Jelajahi Berdasarkan Kategori</h2></div><div class="cats">${CATS.map(c=>`<button class="cat" style="background:${c[1]}" data-a="cat" data-id="${c[0]}">${c[0]}</button>`).join("")}</div></section>
+ <section><div class="sh"><div><h2>Cerita dalam Dua Bahasa</h2><p>Satu cerita, dua bahasa. Anak berpindah dengan satu ketukan.</p></div></div><div class="two"><div class="bub" style="background:color-mix(in srgb,var(--sage) 30%,var(--card))"><b>Bahasa Indonesia</b><br>${ST[3][0]}</div><div class="bub" style="background:color-mix(in srgb,var(--blue) 30%,var(--card))"><b>English</b><br>${ST[3][1]}</div></div></section>
+ <section><div class="sh"><h2>Mengapa Rumah Kisah?</h2></div><div class="feat">${[["📖","Bilingual","Indonesia dan English dalam satu buku.","var(--yel)"],["🎧","Narasi suara","Dibacakan lembut, cocok untuk menjelang tidur.","var(--sage)"],["🌱","Waktu layar yang bermakna","Setiap cerita membawa nilai dan pesan moral.","var(--blue)"],["🏠","Perpustakaan pribadi","Semua cerita tersimpan rapi di rumah kecil anak.","var(--terra)"]].map(f=>`<div><span class="ic" style="background:${f[3]}">${f[0]}</span><b>${f[1]}</b><span>${f[2]}</span></div>`).join("")}</div></section></div>`}
+function explore(){const l=S.cat==="Semua"?B:B.filter(b=>b.cat===S.cat);
+ return `<div class="wrap" style="padding-top:40px;padding-bottom:50px"><div class="sh"><div><h2>Jelajahi Cerita</h2><p>${l.length} cerita tersedia. Ganti cover dengan mengisi kolom img pada data.</p></div></div><div class="chips">${["Semua",...CATS.map(c=>c[0])].map(c=>`<button class="${S.cat===c?"on":""}" data-a="cat" data-id="${c}">${c}</button>`).join("")}</div><div class="grid">${l.map(card).join("")}</div></div>`}
+function detail(){const b=bk(S.book),own=S.own.includes(b.id);
+ return `<div class="wrap"><button class="back" data-a="go" data-id="explore">Kembali ke katalog</button><div class="det">${cover(b)}<div><span class="tg">${b.cat}</span><h2 style="font-size:clamp(30px,4vw,46px);margin:12px 0 6px">${b.t}</h2><p class="meta" style="margin:0">Ditulis oleh ${b.a}</p><p style="font-size:18px;margin:18px 0">${b.d}</p><div class="facts"><div><small>Bahasa</small><b>${b.lang}</b></div><div><small>Usia</small><b>${b.age}</b></div><div><small>Halaman</small><b>${b.pg}</b></div></div><h4 style="margin-bottom:8px">Nilai edukatif dan pesan moral</h4><div class="tags" style="margin:0 0 26px">${b.m.map(m=>`<span class="tg">${m}</span>`).join("")}</div><div class="row"><button class="btn alt" data-a="read" data-id="${b.id}">Baca Preview</button>${own?`<button class="btn sage" data-a="read" data-id="${b.id}">Lanjut Membaca</button>`:`<button class="btn" data-a="order" data-id="${b.id}">Pesan E-book · ${rp(b.price)}</button>`}<button class="btn alt" data-a="fav" data-id="${b.id}">${S.fav.includes(b.id)?"♥ Favorit":"♡ Tambah Favorit"}</button></div></div></div></div>`}
+function reader(){const r=S.rd,b=bk(r.id),full=r.id===1,pages=full?5:3,p=r.p,id=r.lang==="id"?0:1;
+ let text,pic;
+ if(full){text=ST[p][id];pic=scene(p)}else{text=[b.d,"Pesan cerita: "+b.m.join(", ")+".","Preview selesai. Pesan e-book untuk membaca cerita lengkap."][p];pic=cover(b)}
+ const done=Math.round((p+1)/pages*100),k=r.id+"-"+p,bm=S.bm[k];
+ return `<div class="rd ${r.play?"pl":""}"><div class="wrap"><div class="bar"><button class="ib" data-a="back">Tutup</button><h3>${b.t}</h3><button class="ib ${r.lang==="id"?"on":""}" data-a="lang" data-id="id">Indonesia</button><button class="ib ${r.lang==="en"?"on":""}" data-a="lang" data-id="en">English</button><button class="ib ${bm?"on":""}" data-a="bm" aria-pressed="${!!bm}">${bm?"★ Ditandai":"☆ Bookmark"}</button></div>
+ <div class="bk"><div>${full?pic:`<div style="padding:30px;max-width:300px;margin:auto">${pic}</div>`}</div><div class="tx"><div>${text}</div><div class="nar"><button class="ib ${r.play?"on":""}" data-a="play">${r.play?"❚❚ Jeda":"▶ Dengarkan"}</button><div class="eq"><s></s><s></s><s></s></div><i><b id="nb" style="width:${r.t}%"></b></i></div><small>Halaman ${p+1} dari ${pages}</small></div></div>
+ <div class="foot"><button class="btn alt" data-a="prev" ${p?"":"disabled style=opacity:.4"}>Sebelumnya</button><div class="pg"><i><b style="width:${done}%"></b></i><small class="meta">Progres membaca ${done}%</small></div>${p<pages-1?`<button class="btn" data-a="next">Berikutnya</button>`:full||S.own.includes(r.id)?`<button class="btn sage" data-a="go" data-id="library">Selesai</button>`:`<button class="btn" data-a="order" data-id="${r.id}">Pesan E-book</button>`}</div></div></div>`}
+function library(){const cont=S.own.map(bk).filter(b=>(S.prog[b.id]||0)<100).sort((a,b)=>(S.prog[b.id]||0)-(S.prog[a.id]||0))[0];
+ const lc=(b,f)=>`<div class="lc"><button data-a="open" data-id="${b.id}" aria-label="${b.t}">${cover(b)}</button><div><h4 style="font-size:16px">${b.t}</h4><p class="meta" style="margin:2px 0">${b.a}</p>${f?`<div class="pb"><b style="width:${S.prog[b.id]||0}%"></b></div><small class="meta">${S.prog[b.id]||0}% selesai</small>`:`<button class="tg y" data-a="read" data-id="${b.id}">Baca</button>`}</div></div>`;
+ return `<div class="wrap" style="padding-top:40px;padding-bottom:50px"><div class="sh"><div><h2>Perpustakaanku</h2><p>Halo, Keluarga Andini. Rak kecil milik Alya (5 th).</p></div></div>
+ ${cont?`<div class="cont"><div style="width:130px">${cover(cont)}</div><div><small>Lanjutkan membaca</small><h2 style="font-size:28px;margin:4px 0 10px">${cont.t}</h2><div class="pb"><b style="width:${S.prog[cont.id]||0}%"></b></div><p style="margin:0 0 14px">${S.prog[cont.id]||0}% selesai</p><button class="btn" style="background:var(--yel);color:#3b362c" data-a="read" data-id="${cont.id}">Lanjut Membaca</button></div></div>`:""}
+ <section><div class="sh"><h2 style="font-size:26px">E-book yang Dipesan</h2></div><div class="lib">${S.own.map(id=>lc(bk(id),1)).join("")}</div></section>
+ <section><div class="sh"><h2 style="font-size:26px">Cerita Favorit</h2></div><div class="lib">${S.fav.length?S.fav.map(id=>lc(bk(id),0)).join(""):"<p class=meta>Belum ada favorit. Ketuk Tambah Favorit di halaman cerita.</p>"}</div></section></div>`}
+function about(){return `<div class="wrap" style="padding:50px 28px 70px;max-width:820px"><h2 style="font-size:44px">Setiap cerita punya rumah.</h2><p style="font-size:19px;color:var(--mut);margin:18px 0 28px">Rumah Kisah adalah perpustakaan dongeng digital bilingual. Kami ingin waktu anak bersama gadget menjadi lebih produktif, edukatif, dan menyenangkan, dengan cerita yang bisa dibaca kapan saja bersama keluarga.</p><div class="feat" style="grid-template-columns:1fr 1fr"><div><b>Untuk siapa</b><span>Orang tua usia 25–40 dengan anak 3–10 tahun, serta guru PAUD/SD.</span></div><div><b>Yang kami tawarkan</b><span>Cerita bernilai moral, ilustrasi menarik, harga lebih terjangkau dari buku cetak.</span></div></div><p class="meta" style="margin-top:26px">Prototype konsep bisnis mahasiswa, Kelompok 5. Semua data adalah fiktif.</p></div>`}
+function modal(){const b=bk(S.modal);if(!b)return "";const own=S.own.includes(b.id);
+ return `<div class="ov" data-a="close"><div class="md" role="dialog" aria-label="Ringkasan pesanan"><h3>Ringkasan Pesanan</h3><div class="os"><div>${cover(b)}</div><div><b style="font-family:Fraunces,serif">${b.t}</b><p class="meta" style="margin:4px 0">${b.a} · ${b.pg} halaman</p></div></div><div style="margin:14px 0"><div class="ln"><span>Harga e-book</span><span>${rp(b.price)}</span></div><div class="ln"><span>Biaya layanan</span><span>Rp 0</span></div><div class="ln t"><span>Total</span><span>${rp(b.price)}</span></div></div><div class="row"><button class="btn sage" style="flex:1" data-a="confirm" data-id="${b.id}">Konfirmasi Pesanan</button><button class="btn alt" data-a="close2">Batal</button></div><p class="meta" style="font-size:12.5px;margin:12px 0 0">Simulasi: tidak ada pembayaran sungguhan.</p></div></div>`}
+function render(){const m={home,explore,detail,reader,library,about};
+ $app.innerHTML=(S.page==="reader"?"":nav())+m[S.page]()+(S.page==="reader"?"":`<footer><div class="logo" style="justify-content:center">${logo(28)}Rumah Kisah</div><p style="margin:6px 0 0">Setiap Cerita Punya Rumah.</p></footer>`);
+ $ov.innerHTML=modal();}
+const $app=document.getElementById("app"),$ov=document.getElementById("ov"),$tt=document.getElementById("tt");
+function toast(t){$tt.innerHTML=`<div class="toast" role="status">${t}</div>`;setTimeout(()=>$tt.innerHTML="",2600)}
+function stop(){clearInterval(timer);S.rd.play=false}
+function save(){const r=S.rd,pages=r.id===1?5:3;if(S.own.includes(r.id)&&r.id===1||S.own.includes(r.id))S.prog[r.id]=Math.max(S.prog[r.id]||0,Math.round((r.p+1)/pages*100))}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-a]");if(!t)return;const a=t.dataset.a,id=t.dataset.id;
+ if(a==="close"&&e.target!==t)return;
+ if(a==="go"){stop();S.page=id;scrollTo(0,0)}
+ else if(a==="cat"){S.cat=id;S.page="explore"}
+ else if(a==="open"){S.book=+id;S.page="detail";scrollTo(0,0)}
+ else if(a==="read"){stop();const n=+id;S.rd={id:n,p:0,lang:S.rd.lang,play:false,t:0};if(S.own.includes(n)&&n!==1)S.rd.p=0;S.page="reader";scrollTo(0,0)}
+ else if(a==="back"){stop();S.page=S.own.includes(S.rd.id)?"library":"detail";S.book=S.rd.id}
+ else if(a==="next"){stop();S.rd.p++;S.rd.t=0;save()}
+ else if(a==="prev"){stop();S.rd.p--;S.rd.t=0}
+ else if(a==="lang"){S.rd.lang=id}
+ else if(a==="bm"){const k=S.rd.id+"-"+S.rd.p;S.bm[k]=!S.bm[k];toast(S.bm[k]?"Halaman ditandai":"Tanda dihapus")}
+ else if(a==="play"){if(S.rd.play){stop()}else{S.rd.play=true;timer=setInterval(()=>{S.rd.t+=2;const nb=document.getElementById("nb");if(nb)nb.style.width=S.rd.t+"%";if(S.rd.t>=100){stop();S.rd.t=0;render()}},120)}}
+ else if(a==="fav"){const i=S.fav.indexOf(+id);i<0?S.fav.push(+id):S.fav.splice(i,1);toast(i<0?"Ditambahkan ke favorit":"Dihapus dari favorit")}
+ else if(a==="order"){stop();S.modal=+id}
+ else if(a==="close"||a==="close2"){S.modal=null}
+ else if(a==="confirm"){const n=+id;S.own.push(n);S.prog[n]=0;S.modal=null;S.page="library";toast("Pesanan berhasil! E-book masuk ke Perpustakaanku.");scrollTo(0,0)}
+ render()});
+render();
+</script></body></html>
